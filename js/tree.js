@@ -42,7 +42,7 @@ function setPhoto(img, p) {
  const d = el('div', 'name'); 
  const t = prefixTag(p); 
  if (t) d.append(t); 
- d.append(p.name); 
+ d.append(p.name.trim().split(/\s+/).pop());
  return d; 
  }
  const yearOf = d => (d ? d.slice(0, 4) : ''); 
