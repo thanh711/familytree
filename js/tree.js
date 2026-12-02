@@ -21,7 +21,25 @@ const Tree = (() => {
  const t = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="${bg}"/><circle cx="50" cy="38" r="18" fill="${fg}"/><path d="M14 100c0-24 16-38 36-38s36 14 36 38z" fill="${fg}"/></svg>`; 
  return 'data:image/svg+xml;utf8,' + encodeURIComponent(t); 
  } 
- const photoOf = p => p.photo || defaultAvatar(p.gender); 
+ 
+// Ảnh: link riêng (photo) hoặc images/<ID>.jpg; thiếu file thì dùng ảnh đại diện. Nhớ id lỗi để khỏi tải lại. 
+ const failedPhotos = new Set(); 
+ function setPhoto(img, p) { 
+ if (failedPhotos.has(p.id)) { img.src = defaultAvatar(p.gender); return; } 
+ img.onerror = () => { failedPhotos.add(p.id); img.onerror = null; img.src = defaultAvatar(p.gender); }; 
+ img.src = Store.photoUrl(p); 
+ } 
+ // Tiền tố (ông, bà, ...) hiện dạng nhãn nhỏ màu riêng để khác với tên 
+ function prefixTag(p) { 
+ return p.prefix ? el('span', 'prefix', p.prefix) : null; 
+ } 
+ function nameEl(p) { 
+ const d = el('div', 'name'); 
+ const t = prefixTag(p); 
+ if (t) d.append(t); 
+ d.append(p.name); 
+ return d; 
+ }
  const yearOf = d => (d ? d.slice(0, 4) : ''); 
  function lifeText(p) { 
  const b = yearOf(p.birth), d = yearOf(p.death); 
@@ -170,14 +188,15 @@ stage.style.width = width + 'px';
  card.style.top = p0.y + 'px'; 
  card.style.width = (lr ? D : n.gb) + 'px'; 
  card.style.height = (lr ? n.gb : D) + 'px'; 
- n.group.forEach((p, i) => { 
+
+n.group.forEach((p, i) => { 
  layout.pos.set(p.id, { node: n, index: i }); 
  const cell = el('div', 'person ' + p.gender + (p.death ? ' deceased' : '')); 
  const img = el('img', 'avatar'); 
- img.src = photoOf(p); img.alt = ''; img.draggable = false; 
- cell.append(img, el('div', 'name', p.name), el('div', 'years', lifeText(p))); 
+ setPhoto(img, p); img.alt = ''; img.draggable = false; 
+ cell.append(img, nameEl(p), el('div', 'years', lifeText(p))); 
  card.appendChild(cell); 
- }); 
+ });
  cardsEl.appendChild(card); 
 
  if (n.kidCount) { 
@@ -310,5 +329,5 @@ stage.style.width = width + 'px';
  initInteractions(); 
  } 
 
- return { init, render, home, fit, toggle, resetCollapse, rootIds, groupOf, photoOf, lifeText }; 
+ return { init, render, home, fit, toggle, resetCollapse, rootIds, groupOf, setPhoto, prefixTag, lifeText }; 
 })(); 
