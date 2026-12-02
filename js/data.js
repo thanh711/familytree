@@ -271,5 +271,5 @@ mk('T3-G4-14', 'XXXX', 'female', '1987-08-24', '', [], ['T3-G4-13']),
  const get = id => people.find(p => p.id === id); 
  const featured = () => FEATURED.filter(get); 
 
- return { all, get, featured, photoUrl, label}; 
+ return { all, get, featured, photoUrls, label}; 
 })(); 
