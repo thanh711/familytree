@@ -79,3 +79,7 @@ dd { margin: 0; }
 .rot .ico { transform: rotate(90deg); } 
 .eye-off, [aria-pressed="true"] .eye-on { display: none; } 
 [aria-pressed="true"] .eye-off { display: block; } 
+/* Tiền tố (ông, bà, ...): nhãn nhỏ màu xanh đứng trước tên để dễ phân biệt với tên */ 
+.prefix { display: inline-block; margin-right: 4px; padding: 0 6px; border-radius: 8px; background: var(--accent); color: #fff; 
+ font-size: 10px; font-weight: 600; line-height: 15px; vertical-align: 1px; letter-spacing: .2px; } 
+.pdetail h2 .prefix { font-size: 12px; line-height: 18px; padding: 0 8px; border-radius: 10px; margin-right: 6px; vertical-align: 2px; } 
