@@ -28,7 +28,7 @@
  if (text != null) e.textContent = text; 
  return e; 
  } 
- const names = list => list.length ? list.map(p => p.name).join(', ') : '—'; 
+ const names = list => list.length ? list.map(Store.label).join(', ') : '—'; 
  const row = (dl, k, v) => dl.append(el('dt', null, k), el('dd', null, v)); 
  const hasKids = p => Store.all().some(c => c.parents.includes(p.id)); 
 
@@ -48,8 +48,11 @@
  /* ---------- Chi tiết (người trên / người dưới theo đúng thẻ) ---------- */ 
  function personSection(p) { 
  const sec = el('section', 'pdetail'); 
- const img = el('img', 'photo'); img.src = Tree.photoOf(p); img.alt = ''; 
- sec.append(img, el('h2', null, p.name), 
+ const img = el('img', 'photo'); Tree.setPhoto(img, p); img.alt = ''; 
+ const h = el('h2'), tag = Tree.prefixTag(p); 
+ if (tag) h.append(tag); 
+ h.append(p.name); 
+ sec.append(img, h, 
  el('div', 'sub', [p.gender === 'female' ? 'Nữ' : 'Nam', age(p)].filter(Boolean).join(' • '))); 
  const dl = el('dl'); 
  if (p.birth) row(dl, 'Ngày sinh', fmtDate(p.birth)); 
@@ -59,7 +62,7 @@
  row(dl, 'Con', names(Store.all().filter(c => c.parents.includes(p.id)))); 
  sec.append(dl); 
  if (hasKids(p) && p.id !== focusId) { 
- const b = el('button', 'branch', 'Chỉ xem nhánh của ' + p.name); 
+ const b = el('button', 'branch', 'Chỉ xem nhánh của ' + Store.label(p)); 
  b.onclick = () => { focusId = p.id; load(); }; 
  sec.append(b); 
  } 
@@ -98,7 +101,7 @@
  gFeatured.label = 'Xem từ người'; 
  gTrees.label = 'Cây'; 
  Store.featured().forEach(id => { 
- const o = el('option', null, Store.get(id).name); 
+ const o = el('option', null, Store.label(Store.get(id))); 
  o.value = 'f:' + id; // tiền tố f: để không trùng giá trị với cây 
  gFeatured.appendChild(o); 
  }); 
@@ -131,8 +134,8 @@
 
  load(); 
 
-// Cho phép cài ứng dụng + dùng offline (chỉ hoạt động trên https hoặc localhost) 
+ // Cho phép cài ứng dụng + dùng offline (chỉ hoạt động trên https hoặc localhost) 
  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { 
  navigator.serviceWorker.register('sw.js').catch(() => {}); 
- }
+ } 
 })(); 
