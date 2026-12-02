@@ -7,9 +7,9 @@ const Store = (() => {
  const mk = (id, name, gender, birth, death, parents, spouses, photo, prefix) => 
  ({ id, name, gender, birth, death, photo: photo || '', prefix: prefix || '', parents: parents || [], spouses: spouses || [] }); 
 
- // Ảnh: dùng link riêng nếu có (trường photo), không thì lấy images/<ID>.<đuôi>. Thiếu file -> ảnh đại diện mặc định. 
- const PHOTO_DIR = 'images/', PHOTO_EXT = 'jpg'; 
- const photoUrl = p => p.photo || PHOTO_DIR + p.id + '.' + PHOTO_EXT; 
+// Ảnh: dùng link riêng nếu có (trường photo), không thì lấy images/<ID>.jpg rồi .png. Thiếu file -> ảnh đại diện mặc định.
+ const PHOTO_DIR = 'images/', PHOTO_EXTS = ['jpg', 'png']; // thử lần lượt các đuôi này
+ const photoUrls = p => (p.photo ? [p.photo] : PHOTO_EXTS.map(e => PHOTO_DIR + p.id + '.' + e));
  // Tên kèm tiền tố (ông / bà ...) dùng cho chỗ hiển thị chữ thường 
  const label = p => (p.prefix ? p.prefix + ' ' : '') + p.name; 
 
