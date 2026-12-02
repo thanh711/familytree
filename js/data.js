@@ -1,10 +1,17 @@
 /* Dữ liệu mẫu: 4 cây độc lập, mỗi cây 5 đời. Nam = YYY, nữ = XXXX (trừ một số người đặt tên riêng ở cây 2). 
  Cây 1, 3, 4: mỗi cặp vợ chồng có 2 con (1 trai, 1 gái). Cây 2: cấu hình riêng ở đời 2. Đời 5: chưa có con. 
  id có dạng T<cây>-G<đời>-<số thứ tự>, ví dụ T2-G3-04 = cây 2, đời 3, người thứ 4. 
- mk(id, tên, giới tính, ngày sinh, ngày mất, [cha, mẹ], [vợ/chồng], ảnh) */ 
+ mk(id, tên, giới tính, ngày sinh, ngày mất, [cha, mẹ], [vợ/chồng], ảnh riêng, prefix) 
+ prefix (ông, bà, ...) hiện trước tên; đời 2 mặc định là ông / bà. Ảnh mặc định: images/<ID>.jpg */ 
 const Store = (() => { 
- const mk = (id, name, gender, birth, death, parents, spouses, photo) => 
- ({ id, name, gender, birth, death, photo: photo || '', parents: parents || [], spouses: spouses || [] }); 
+ const mk = (id, name, gender, birth, death, parents, spouses, photo, prefix) => 
+ ({ id, name, gender, birth, death, photo: photo || '', prefix: prefix || '', parents: parents || [], spouses: spouses || [] }); 
+
+ // Ảnh: dùng link riêng nếu có (trường photo), không thì lấy images/<ID>.<đuôi>. Thiếu file -> ảnh đại diện mặc định. 
+ const PHOTO_DIR = 'images/', PHOTO_EXT = 'jpg'; 
+ const photoUrl = p => p.photo || PHOTO_DIR + p.id + '.' + PHOTO_EXT; 
+ // Tên kèm tiền tố (ông / bà ...) dùng cho chỗ hiển thị chữ thường 
+ const label = p => (p.prefix ? p.prefix + ' ' : '') + p.name; 
 
  const people = [ 
  // --- Cây 1: ông tổ 2 vợ --- 
@@ -233,7 +240,7 @@ mk('T3-G4-14', 'XXXX', 'female', '1987-08-24', '', [], ['T3-G4-13']),
  mk('T4-G5-07', 'YYY', 'male', '2015-04-12', '', ['T4-G4-08', 'T4-G4-07'], []), 
  mk('T4-G5-08', 'XXXX', 'female', '2017-11-23', '', ['T4-G4-08', 'T4-G4-07'], []), 
  mk('T4-G2-03', 'XXXX', 'female', '1938-06-06', '', ['T4-G1-01', 'T4-G1-03'], ['T4-G2-04']), 
- mk('T4-G2-04', 'YYY', 'male', '1940-01-17', '', [], ['T4-G2-03']), 
+ mk('T4-G2-04', 'YYY', 'male', '1940-01-17', '', [], ['T4-G2-03'],'','ông'), 
  mk('T4-G3-05', 'YYY', 'male', '1965-08-28', '', ['T4-G2-04', 'T4-G2-03'], ['T4-G3-06']), 
  mk('T4-G3-06', 'XXXX', 'female', '1963-03-11', '', [], ['T4-G3-05']), 
  mk('T4-G4-09', 'YYY', 'male', '1990-10-22', '', ['T4-G3-05', 'T4-G3-06'], ['T4-G4-10']), 
@@ -264,5 +271,5 @@ mk('T3-G4-14', 'XXXX', 'female', '1987-08-24', '', [], ['T3-G4-13']),
  const get = id => people.find(p => p.id === id); 
  const featured = () => FEATURED.filter(get); 
 
- return { all, get, featured }; 
+ return { all, get, featured, photoUrl, label}; 
 })(); 
