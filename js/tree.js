@@ -24,11 +24,16 @@ const Tree = (() => {
  
 // Ảnh: link riêng (photo) hoặc images/<ID>.jpg; thiếu file thì dùng ảnh đại diện. Nhớ id lỗi để khỏi tải lại. 
  const failedPhotos = new Set(); 
- function setPhoto(img, p) { 
+function setPhoto(img, p) { 
  if (failedPhotos.has(p.id)) { img.src = defaultAvatar(p.gender); return; } 
- img.onerror = () => { failedPhotos.add(p.id); img.onerror = null; img.src = defaultAvatar(p.gender); }; 
- img.src = Store.photoUrl(p); 
- } 
+ const urls = Store.photoUrls(p); 
+ let i = 0; 
+ img.onerror = () => { // thử đuôi tiếp theo, hết thì dùng ảnh đại diện 
+ if (++i < urls.length) { img.src = urls[i]; return; } 
+ failedPhotos.add(p.id); img.onerror = null; img.src = defaultAvatar(p.gender); 
+ }; 
+ img.src = urls[0]; 
+}
  // Tiền tố (ông, bà, ...) hiện dạng nhãn nhỏ màu riêng để khác với tên 
  function prefixTag(p) { 
  return p.prefix ? el('span', 'prefix', p.prefix) : null; 
