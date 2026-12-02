@@ -1,14 +1,35 @@
-<!doctype html> 
-<html lang="en"> 
- <head> 
- <meta charset="UTF-8" /> 
- <meta name="viewport" content="width=device-width, initial-scale=1.0" /> 
- <title>Family Tree</title> 
- <link rel="stylesheet" href="style.css" /> 
- </head> 
- <body> 
- <script src="acdObjects.js"></script> 
- <script src="bObject.js"></script> 
- <script src="script.js"></script> 
- </body> 
-</html>
+<!DOCTYPE html> 
+<html lang="vi"> 
+<head> 
+ <meta charset="UTF-8"> 
+ <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"> 
+ <meta name="theme-color" content="#2f7d5b"> 
+ <title>Cây Gia Phả</title> 
+ <link rel="stylesheet" href="css/style.css?v=11"> 
+</head> 
+<body> 
+ <header class="topbar"> 
+ <select id="treeSelect" aria-label="Chọn cây gia phả"></select> 
+ <button id="btnBack" hidden title="Quay lại cả cây">←</button> 
+ <button id="btnOrient" class="icon" title="Đổi chiều hiển thị ngang / dọc"><span class="ico">&lt;&gt;</span></button> 
+ <button id="btnDaughters" class="icon" aria-pressed="false" title="Ẩn con gái ruột từ đời 2 trở xuống đã có chồng"> 
+ <svg class="eye-on" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg> 
+ <svg class="eye-off" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18"/></svg> 
+ </button> 
+ <button id="btnFit" title="Xem toàn bộ">⤢</button> 
+ </header> 
+ <main> 
+ <div id="viewport" class="viewport"> 
+ <div id="stage" class="stage"> 
+ <svg id="links"></svg> 
+ <div id="cards"></div> 
+ </div> 
+ </div> 
+ <aside id="details" class="details" hidden></aside> 
+ </main> 
+
+ <script src="js/data.js?v=11"></script> 
+ <script src="js/tree.js?v=11"></script> 
+ <script src="js/app.js?v=11"></script> 
+</body> 
+</html> 
