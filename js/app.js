@@ -96,23 +96,14 @@
  onToggle: key => { Tree.toggle(key); draw(); } 
  }); 
 
- // Nhóm 1: người nổi bật (theo thứ tự mảng, nhãn = tên). Nhóm 2: 4 cây mặc định. 
- const gFeatured = el('optgroup'), gTrees = el('optgroup'); 
- gFeatured.label = 'Xem từ người'; 
- gTrees.label = 'Cây'; 
+ // Dropdown chỉ gồm các người trong FEATURED (theo thứ tự mảng, nhãn = tên) 
  Store.featured().forEach(id => { 
  const o = el('option', null, Store.label(Store.get(id))); 
- o.value = 'f:' + id; // tiền tố f: để không trùng giá trị với cây 
- gFeatured.appendChild(o); 
+ o.value = 'f:' + id; 
+ treeSel.appendChild(o); 
  }); 
- Tree.rootIds().forEach((id, i) => { 
- const o = el('option', null, 'Cây ' + (i + 1) + ' (' + id + ')'); 
- o.value = id; 
- gTrees.appendChild(o); 
- }); 
- treeSel.append(gFeatured, gTrees); 
  let saved = null; 
- try { saved = localStorage.getItem('familyTree.tree'); } catch (e) {} 
+ try { saved = localStorage.getItem('familyTree.tree'); } catch (e) {}
  if (saved && [...treeSel.options].some(o => o.value === saved)) treeSel.value = saved; 
 
  treeSel.addEventListener('change', () => { 
