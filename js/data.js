@@ -14,7 +14,7 @@ const Store = (() => {
     const label = p => (p.prefix ? p.prefix + ' ' : '') + p.name;
 
     const people = [
-        // --- Cây 1: ông tổ 2 vợ --- 
+        // --- Cây 1: bố ông nội 2 vợ --- 
         mk('T1-G1-01', 'T1-G1-01', 'male', '1900-08-12', '1970-03-23', [], ['T1-G1-02', 'T1-G1-03'], '', ''),
         mk('T1-G1-02', 'T1-G1-02', 'female', '1904-10-06', '', [], ['T1-G1-01'], 'images/T1-G1-01.png', ''),
         mk('T1-G1-03', 'T1-G1-03', 'female', '1908-05-17', '', [], ['T1-G1-01'], '', ''),
@@ -256,7 +256,7 @@ const Store = (() => {
 
     // 4 người nổi bật: hiện ở đầu dropdown theo ĐÚNG thứ tự mảng này (nhãn = tên người đó), 
     // chọn thì xem từ người đó trở xuống. Đổi id ở đây để đổi danh sách. 
-    const FEATURED = ['T1-G2-01', 'T2-G2-01', 'T3-G2-03', 'T4-G3-05', 'T2-G1-01'];
+    const FEATURED = ['T1-G2-01', 'T3-G2-03', 'T4-G3-05', 'T2-G1-01', 'T2-G2-01'];
 
     const all = () => people;
     const get = id => people.find(p => p.id === id);
